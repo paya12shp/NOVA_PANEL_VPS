@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-prefix="{{ prefix }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#060913">
+<title>Nova Panel</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%237c5cff'/%3E%3Cpath d='M12 4l1.8 5.2L19 11l-5.2 1.8L12 18l-1.8-5.2L5 11l5.2-1.8z' fill='%23fff'/%3E%3C/svg%3E">
+{% if has_font %}<style>@font-face{font-family:"Vazirmatn";src:url("{{ prefix }}/static/fonts/vazirmatn.woff2") format("woff2");font-display:swap;font-weight:100 900}</style>{% endif %}
+<link rel="stylesheet" href="{{ prefix }}/static/style.css?v={{ v }}">
+</head>
+<body>
+<div class="langsw"><button class="btn sm" id="lang" type="button"></button></div>
+<div class="center">
+  <form class="card login" id="form" autocomplete="on">
+    <div class="logo">
+      <svg viewBox="0 0 24 24"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/><path d="M19 3v3M17.5 4.5h3"/></svg>
+    </div>
+    <div><h1>NOVA PANEL</h1><p data-i="loginSub"></p></div>
+    <div class="field"><label data-i="username"></label><input class="input" id="u" name="username" autocomplete="username" required autofocus></div>
+    <div class="field"><label data-i="password"></label><input class="input" id="p" name="password" type="password" autocomplete="current-password" required></div>
+    <button class="btn primary" id="go" type="submit" style="padding:13px"><span data-i="login"></span></button>
+  </form>
+</div>
+<script src="{{ prefix }}/static/nova.js?v={{ v }}"></script>
+<script>
+(function () {
+  var N = window.NOVA, $ = N.$;
+  function setBtn() { $("#lang").textContent = N.t("lang"); }
+  setBtn();
+  $("#lang").onclick = function () { N.toggleLang(setBtn); };
+  $("#form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var b = $("#go");
+    N.busy(b, N.post("/api/login", { username: $("#u").value.trim(), password: $("#p").value }, { noRedirect: true })).then(function () {
+      location.reload();
+    }, function (err) {
+      N.toast(err.message, "err");
+      var c = $(".login"); c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake");
+    });
+  });
+})();
+</script>
+</body>
+</html>

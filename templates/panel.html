@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-prefix="{{ prefix }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#060913">
+<title>Nova Panel</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%237c5cff'/%3E%3Cpath d='M12 4l1.8 5.2L19 11l-5.2 1.8L12 18l-1.8-5.2L5 11l5.2-1.8z' fill='%23fff'/%3E%3C/svg%3E">
+{% if has_font %}<style>@font-face{font-family:"Vazirmatn";src:url("{{ prefix }}/static/fonts/vazirmatn.woff2") format("woff2");font-display:swap;font-weight:100 900}</style>{% endif %}
+<link rel="stylesheet" href="{{ prefix }}/static/style.css?v={{ v }}">
+</head>
+<body>
+<div id="root"></div>
+<noscript><div class="center"><div class="card login"><h1>Nova Panel</h1><p>JavaScript is required.</p></div></div></noscript>
+<script src="{{ prefix }}/static/nova.js?v={{ v }}"></script>
+<script src="{{ prefix }}/static/panel.js?v={{ v }}"></script>
+</body>
+</html>
